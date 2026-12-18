@@ -88,5 +88,9 @@ func Cleanup(binary string) error {
 }
 
 func (c *Client) Exit(ctx context.Context, binary string) error {
-	return c.CallWithContext(ctx, "exit", []string{}, nil)
+	args := []string{}
+	if binary == "ovn-controller" {
+		args = []string{"--restart"}
+	}
+	return c.CallWithContext(ctx, "exit", args, nil)
 }
